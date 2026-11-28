@@ -131,6 +131,7 @@
 - Desktop: заголовок + subtitle по центру → телефон (secondary) / email (outline) / Telegram (primary) в ряд
 - Контакты: `PHONE`, `EMAIL`, `TELEGRAM_URL` из `contacts.constants`
 - Используется: `/`, `/commercial`, `/residential`, `/meetings`, `/investing`
+- UPD: страницы `/contacts`, `/quiz` и компоненты форм удалены (статика `output: 'export'`, ADR-012)
 
 ## Footer
 - Разметка по Вариант Б: имя, разделы, © + политика

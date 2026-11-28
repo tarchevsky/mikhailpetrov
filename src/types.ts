@@ -57,7 +57,7 @@ export interface FigureProps {
 	unoptimized?: boolean
 }
 
-// ContactForm / Modal
+// Modal
 
 export interface ModalContentProps {
 	onSuccess?: (message: string) => void
