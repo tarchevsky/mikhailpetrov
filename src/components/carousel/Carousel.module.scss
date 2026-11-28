@@ -1,0 +1,188 @@
+.carousel {
+	position: relative;
+	width: 100%;
+
+	:global(.swiper),
+	:global(.swiper-wrapper) {
+		height: var(--mobile-height);
+		@media (min-width: 768px) {
+			height: var(--desktop-height);
+		}
+	}
+
+	:global(.swiper-button-next),
+	:global(.swiper-button-prev) {
+		position: fixed;
+		z-index: 999;
+		width: var(--arrows-size-mobile);
+		height: var(--arrows-size-mobile);
+		@media (min-width: 768px) {
+			width: var(--arrows-size-desktop);
+			height: var(--arrows-size-desktop);
+		}
+		border-width: 1px;
+		border-style: solid;
+		border-radius: 1.5rem;
+		transition-property: color, background-color, border-color;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+
+		&:hover {
+			background-color: var(--color-primary-content);
+		}
+	}
+
+	:global(.swiper-button-next):after,
+	:global(.swiper-button-prev):after {
+		font-size: var(--arrows-icon-size-mobile);
+		@media (min-width: 768px) {
+			font-size: var(--arrows-icon-size-desktop);
+		}
+		color: var(--color-base-content);
+	}
+
+	:global(.swiper-button-next):hover:after,
+	:global(.swiper-button-prev):hover:after {
+		color: var(--color-neutral-content);
+	}
+
+	:global(.swiper-pagination-bullets.swiper-pagination-horizontal) {
+		bottom: 13px;
+	}
+
+	:global(.swiper-pagination-bullet) {
+		background-color: color-mix(
+			in oklab,
+			var(--color-primary-content) 80%,
+			transparent
+		);
+	}
+
+	:global(.swiper-pagination-bullet-active) {
+		background-color: var(--color-primary);
+	}
+
+	&.withSideNav {
+		margin: 0 auto;
+		width: var(--mobile-width);
+		@media (min-width: 768px) {
+			width: var(--desktop-width);
+		}
+		position: relative;
+		overflow: visible;
+
+		:global(.swiper) {
+			overflow: visible;
+			@media (max-width: 767px) {
+				padding: 0 40px;
+				margin-bottom: 60px;
+			}
+		}
+
+		:global(.swiper-button-next),
+		:global(.swiper-button-prev) {
+			position: absolute;
+			top: 50%;
+
+			@media (max-width: 767px) {
+				width: 28px;
+				height: 28px;
+
+				&:after {
+					font-size: 10px;
+				}
+			}
+
+			@media (min-width: 768px) {
+				top: 50%;
+			}
+		}
+
+		:global(.swiper-button-prev) {
+			@media (max-width: 767px) {
+				left: 0;
+			}
+			@media (min-width: 768px) {
+				left: -70px;
+			}
+		}
+
+		:global(.swiper-button-next) {
+			@media (max-width: 767px) {
+				right: 0;
+			}
+			@media (min-width: 768px) {
+				right: -70px;
+			}
+		}
+	}
+
+	&.withBottomNav {
+		position: relative;
+		overflow: visible;
+
+		:global(.swiper) {
+			margin-bottom: var(--bottom-margin-mobile);
+			@media (min-width: 768px) {
+				margin-bottom: var(--bottom-margin-desktop);
+			}
+			overflow: visible;
+		}
+
+		:global(.swiper-button-next),
+		:global(.swiper-button-prev) {
+			position: absolute;
+			bottom: calc(var(--arrows-offset-mobile) * -1);
+			@media (min-width: 768px) {
+				bottom: calc(var(--arrows-offset-desktop) * -1);
+			}
+			top: auto;
+
+			@media (max-width: 767px) {
+				width: 28px;
+				height: 28px;
+
+				&:after {
+					font-size: 10px;
+				}
+			}
+		}
+
+		:global(.swiper-button-prev) {
+			left: 0;
+		}
+
+		:global(.swiper-button-next) {
+			right: 0;
+		}
+	}
+
+	&.paginationInside {
+		:global(.swiper-pagination-bullets.swiper-pagination-horizontal) {
+			bottom: var(--pagination-offset-mobile);
+			@media (min-width: 768px) {
+				bottom: var(--pagination-offset-desktop);
+			}
+		}
+	}
+
+	&.paginationOutside {
+		:global(.swiper) {
+			padding-bottom: var(--pagination-offset-mobile);
+			@media (min-width: 768px) {
+				padding-bottom: var(--pagination-offset-desktop);
+				margin-bottom: calc(
+					var(--pagination-offset-desktop) + 20px
+				) !important;
+			}
+			margin-bottom: calc(var(--pagination-offset-mobile) + 20px) !important;
+		}
+
+		:global(.swiper-pagination-bullets.swiper-pagination-horizontal) {
+			bottom: calc(var(--pagination-offset-mobile) * -1) !important;
+			@media (min-width: 768px) {
+				bottom: calc(var(--pagination-offset-desktop) * -1) !important;
+			}
+		}
+	}
+}

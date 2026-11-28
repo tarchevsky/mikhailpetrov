@@ -1,0 +1,7 @@
+---
+alwaysApply: true
+---
+
+- в проектах используем bun
+- bun install без меня не делаем
+- bun run build без меня не делаем

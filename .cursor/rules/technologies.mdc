@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+---
+
+- bun
+- next js
+- typescript
+- tailwind
+- daisyui 5
+- framer motion
+- toast
+- nest js
+
+## Перформанс
+
+Только Memo для тяжелых операций
+Изображения через next/image
+Priority в Images для первых картинок на страницах, экранах или в слайдерах, галереях
+
+## Enum оптимизации
+
+Если ты пишешь enum, оптимизируй так
+
+```typescript
+export const PaymentSetupEnum = {
+	PaymentSelection: 'PaymentSelection',
+	PromoCode: 'PromoCode',
+} as const
+
+export type PaymentSetupEnum =
+	(typeof PaymentSetumEnum)[keyof typeof PaymentSetupEnum]
+```
+
+### Naming Conventions
+
+- ✅ **PascalCase** — компоненты и типы
+- ✅ **camelCase** — переменные, функции и props
+- ✅ **ALL_CAPS** — константы и вычисляемые значения
+- ✅ Выразительные имена функций (`transformUserToState`, `generateSlug`)
+- ✅ Имена функций «по действию» (`setIsLoggedIn`, `onClickLink`)

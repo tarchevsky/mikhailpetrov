@@ -1,0 +1,30 @@
+---
+description: Доступность проекта для людей, SEO и разработки
+alwaysApply: true
+---
+
+### Минимальные требования по accessibility
+
+- ✅ **Semantic HTML elements** (`<header>`, `<nav>`, `<main>`, `<section>`,
+  `<article>`, `<aside>`, `<footer>`, `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`,
+  `<h6>`, `<p>`, `<blockquote>`, `<pre>`, `<code>`, `<hr>`, `<br>`, `<ul>`,
+  `<ol>`, `<li>`, `<dl>`, `<dt>`, `<dd>`, `<figure>`, `<figcaption>`, `<img>`,
+  `<picture>`, `<source>`, `<a>`, `<button>`, `<label>`, `<input>`,
+  `<textarea>`, `<select>`, `<option>`, `<form>`, `<fieldset>`, `<legend>`,
+  `<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>`,
+  `<caption>`, `<colgroup>`, `<col>`, `<details>`, `<summary>`, `<mark>`,
+  `<time>`, `<progress>`)
+- ✅ Атрибуты **ARIA** при необходимости (`aria-label`, `aria-disabled`,
+  `aria-expanded`) + атрибут `role`
+- ✅ Поддержка клавиатурной навигации (tab order, focus states)
+- ✅ **Alt text** для изображений и иконок
+- ✅ Соответствие требованиям к **color contrast**
+- ✅ **Focus indicators** для интерактивных элементов
+- ✅ Совместимость со **screen readers**
+- ✅ **Skip link** для пользователей клавиатуры
+  (`<a href="#main-content">Перейти к контенту</a>`) — быстрый переход к основному
+  содержимому
+- ✅ Для декоративных SVG-иконок — `role="presentation"` и `aria-hidden="true"`,
+  чтобы **screen readers** их не озвучивали
+- ✅ Корректная структура заголовков (`<h1>`–`<h6>`) без пропуска уровней для
+  иерархии документа

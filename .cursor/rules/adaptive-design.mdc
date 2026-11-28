@@ -1,0 +1,16 @@
+---
+description: Доступность проекта для людей, SEO и разработки
+alwaysApply: true
+---
+
+## Механизмы адаптивного дизайна
+
+- ✅ **Mobile-first methodology:** только для мобильных устройств -
+- ✅ **Touch-friendly targets:** минимум 40-44px для зон касания
+- ✅ **Custom breakpoint system:** детальная настройка размеров экрана в
+  tailwind.config.js
+- ✅ **Flexible layouts:** CSS Grid и Flexbox для адаптивного контента
+- ✅ **Mobile gestures:** поддержка свайпов с помощью react-swipeable
+- ✅ **Viewport optimization:** корректная настройка meta viewport
+- ✅ **Performance on mobile:** меньше анимаций и оптимизированные ресурсы для
+  более слабых устройств

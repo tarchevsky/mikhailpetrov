@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+	themes: petrov --default;
+	root: ':root';
+	logs: false;
+}
+
+@plugin 'daisyui/theme' {
+	name: 'petrov';
+	default: true;
+	prefersdark: false;
+	color-scheme: light;
+	themecontroller: false;
+
+	/* Вариант Б — токены из Figma */
+	--color-base-100: #ffffff;
+	--color-base-200: #f4efe8;
+	--color-base-300: #ece6dd;
+	--color-base-content: #1f1d1a;
+	--color-primary: #d9653b;
+	--color-primary-content: #ffffff;
+	--color-secondary: #1f1d1a;
+	--color-secondary-content: #ffffff;
+	--color-accent: #d9653b;
+	--color-accent-content: #ffffff;
+	--color-neutral: #1f1d1a;
+	--color-neutral-content: #ffffff;
+	--color-info: #c8efff;
+	--color-info-content: #1f1d1a;
+	--color-success: #b8ff8e;
+	--color-success-content: #1f1d1a;
+	--color-warning: #fac100;
+	--color-warning-content: #1f1d1a;
+	--color-error: #ff9d9d;
+	--color-error-content: #1f1d1a;
+
+	--radius-selector: 100px;
+	--radius-field: 100px;
+	--radius-box: 1.25rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+@theme {
+	--font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+	--color-muted: #6f6a63;
+	--color-muted-light: #9a948c;
+}
+
+@layer utilities {
+	.ind {
+		margin: 0 0 25px 0;
+	}
+
+	.cont {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.cont-left {
+		padding-left: 16px;
+	}
+
+	.cont-right {
+		padding-right: 16px;
+	}
+
+	@media (min-width: 640px) {
+		.ind {
+			margin: 0 0 50px 0;
+		}
+
+		.cont {
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+
+		.cont-left {
+			padding-left: 20px;
+		}
+
+		.cont-right {
+			padding-right: 20px;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.ind {
+			margin: 0 0 100px 0;
+		}
+
+		.cont {
+			padding-left: 30px;
+			padding-right: 30px;
+		}
+
+		.cont-left {
+			padding-left: 30px;
+		}
+
+		.cont-right {
+			padding-right: 30px;
+		}
+	}
+
+	@media (min-width: 1536px) {
+		.ind {
+			margin: 0 0 250px 0;
+		}
+
+		.cont {
+			padding-left: 40px;
+			padding-right: 40px;
+		}
+
+		.cont-left {
+			padding-left: 40px;
+		}
+
+		.cont-right {
+			padding-right: 40px;
+		}
+	}
+}
+
+html {
+	color-scheme: light;
+}
+
+body {
+	font-family: var(--font-golos), sans-serif;
+	background-color: var(--color-base-100);
+	color: var(--color-base-content);
+}

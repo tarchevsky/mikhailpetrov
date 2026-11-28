@@ -1,0 +1,49 @@
+{
+	"name": "ui-pack-next",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"lint": "eslint .",
+		"create:page": "bun create-page.js"
+	},
+	"dependencies": {
+		"@fontsource-variable/raleway": "^5.2.8",
+		"axios": "^1.13.2",
+		"clsx": "^2.1.1",
+		"framer-motion": "^12.23.24",
+		"gsap": "^3.13.0",
+		"libphonenumber-js": "^1.12.31",
+		"lucide-react": "^0.553.0",
+		"next": "16.4.6",
+		"nodemailer": "^7.0.10",
+		"react": "19.2.0",
+		"react-dom": "19.2.0",
+		"react-hook-form": "^7.66.1",
+		"sass": "^1.94.2",
+		"swiper": "^12.0.3",
+		"tailwind-merge": "^3.4.0",
+		"typescript": "5.9.3"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "^4.1.17",
+		"@tailwindcss/typography": "^0.5.19",
+		"@trivago/prettier-plugin-sort-imports": "^5.2.2",
+		"@types/node": "^22.19.1",
+		"@types/nodemailer": "^7.0.4",
+		"@types/react": "19.2.7",
+		"@types/react-dom": "19.2.3",
+		"@types/yandex-maps": "^2.1.36",
+		"@yc-next/cli": "^0.2.0",
+		"daisyui": "^5.8.3",
+		"eslint": "^9.39.1",
+		"eslint-config-next": "16.4.6",
+		"postcss": "^8.5.6",
+		"prettier": "^3.6.2",
+		"prettier-plugin-tailwindcss": "^0.7.1",
+		"react-icons": "^5.5.0",
+		"tailwindcss": "^4.1.17"
+	}
+}
