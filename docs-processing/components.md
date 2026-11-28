@@ -6,11 +6,33 @@
 - Используется: Header
 
 ## Header
-- Навигация Вариант Б: Недвижимость / Встречи / Инвестирование
-- Телефон + CTA Telegram
+- Навигация Вариант Б: Недвижимость (dropdown) / Встречи / Инвестирование
+- Desktop: daisyUI `details.dropdown` — `HeaderNavItem`; телефон + CTA Telegram
+- Mobile: `Burger` + `MobileMenu` (шторка сверху, затемнение, крестик)
+- Mobile nav: `MobileNavItem` — pills; у «Недвижимость» аккордеон подпунктов
+- Mobile CTA: Telegram → телефон (outline) → email
+- Данные: `nav.constants.ts`; контакты: `contacts.constants`
+- Состояние меню: хук `useMobileMenu`
 - ThemeToggle удалён
-- Страницы `/meetings`, `/investing` ещё не созданы
-- Контакты из `contacts.constants`
+
+## Burger
+- Неактивный (макет Mobile 375): круг 44×44 `bg-base-200`, SVG-линии по центру
+- Активный: тот же круг, крестик
+- `aria-expanded`, `aria-controls`, русские `aria-label`
+- Скрыт с `md:` если не `isBurgerVersion`
+- Используется: Header
+
+## MobileMenu
+- Шторка Вариант Б (Mobile 375): portal в `body`, overlay + панель `rounded-b-[28px]`
+- Лого/бургер не дублируются — остаются в Header (`z-50` поверх), без сдвига
+- Закрытие: бургер→крестик, клик по затемнению, Escape, смена роута
+- Состав: `MobileNavItem` × NAV_ITEMS, Telegram / телефон / email
+- Используется: Header (только при `isOpen`)
+
+## PageIntro
+- Именованный экспорт `PageIntro`
+- Заголовок + лид + опциональные breadcrumbs
+- Используется: `/commercial`, `/residential`, `/meetings`, `/investing`
 
 ## Hero
 - Именованный экспорт `Hero`
@@ -25,7 +47,7 @@
 - Блок «Работаю с любой недвижимостью» (секция 03 Вариант Б)
 - Mobile: заголовок → короткий текст → «Коммерческая недвижимость» → 5 горизонтальных карточек → кнопка «Всё о коммерческой»
 - Desktop: заголовок + текст в ряд, подзаголовок + кнопка, сетка 3×2 (5 услуг + CTA «Не нашли свою задачу?» → Telegram)
-- Данные: `services.data.ts`; ссылка `/commercial` (страница ещё не создана)
+- Данные: `services.data.ts`; ссылка `/commercial`
 - Используется: `/` (page.tsx)
 
 ## Residential
@@ -34,7 +56,7 @@
 - Mobile: фото сверху → тег → заголовок → короткий текст → 4 услуги столбом → «Всё о жилой →»
 - Desktop: текст слева + фото справа в одной карточке `base-200`, услуги 2×2, «Всё о жилой недвижимости →»
 - Фото: плейсхолдер до появления ассета
-- Данные: `residential.data.ts`; ссылка `/residential` (страница ещё не создана)
+- Данные: `residential.data.ts`; ссылка `/residential`
 - Используется: `/` (page.tsx)
 
 ## Trust
@@ -72,8 +94,48 @@
 - Данные: `clients.data.ts`; ассеты `/public/clients/`
 - Используется: `/` (page.tsx)
 
+## Chronicle
+- Именованный экспорт `Chronicle`
+- Блок «09 Светская хроника» (Вариант Б, desktop 1440 / mobile 375)
+- Mobile: заголовок + короткий subtitle → горизонтальный скролл фильтров (без «Просто фото со мной») → сетка 2×N квадраты без подписей (6 фото) → «Показать ещё» на всю ширину
+- Desktop: заголовок + полный subtitle → фильтры в ряд → сетка 4 колонки с подписями (8 фото) → «Показать ещё» по центру
+- Фильтры: Все / Конференции / Встречи / Семинары / Выступления / Просто фото со мной
+- Данные: `chronicle.data.ts`; ассеты `/public/chronicle/`
+- Используется: `/` (page.tsx)
+
+## MeetingsTeaser
+- Именованный экспорт `MeetingsTeaser`
+- Блок «10 Тизер — встречи» (Вариант Б, desktop 1440 / mobile 375)
+- Оранжевая карточка `primary` (#d9653b)
+- Mobile: фото сверху → короткий заголовок → короткий текст → «Про встречи →» (без бейджа «А ещё»)
+- Desktop: бейдж «А ещё» + полный заголовок + полный текст слева, фото справа
+- Данные: `meetingsTeaser.data.ts`; фото `/public/meetings-teaser.jpg`
+- Ссылка `/meetings`
+- Используется: `/` (page.tsx)
+
+## TelegramFeed
+- Именованный экспорт `TelegramFeed`
+- Блок «11 Пишу в Telegram» (Вариант Б, desktop 1440 / mobile 375)
+- Фон секции `base-200` (#f4efe8) на всю ширину
+- Mobile: заголовок + короткий subtitle → 2 поста столбом (без «Читать →») → «Подписаться» на всю ширину
+- Desktop: аватар + заголовок + полный subtitle + «Подписаться» в шапке; 3 поста в ряд с «Читать →»
+- Данные: `telegramFeed.data.ts`; аватар `/public/telegram-avatar.png`
+- Ссылки → `TELEGRAM_URL` (@mikhailptrv)
+- Используется: `/` (page.tsx)
+
+## Talk
+- Именованный экспорт `Talk`
+- Блок «12 Контакты — Давайте поговорим» (Вариант Б, desktop 1440 / mobile 375)
+- Mobile: заголовок слева + subtitle → 3 кнопки столбом на всю ширину
+- Desktop: заголовок + subtitle по центру → телефон (secondary) / email (outline) / Telegram (primary) в ряд
+- Контакты: `PHONE`, `EMAIL`, `TELEGRAM_URL` из `contacts.constants`
+- Используется: `/`, `/commercial`, `/residential`, `/meetings`, `/investing`
+
 ## Footer
 - Разметка по Вариант Б: имя, разделы, © + политика
+- Разделы из `nav.constants.ts` (`FOOTER_NAV_LINKS`)
+- Desktop: ряд (имя / nav / ©); Mobile: столбец, gap 10, меньшие кегли
+- Используется: layout (все страницы)
 
 ## ThemeToggle
 - Удалён

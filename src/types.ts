@@ -34,6 +34,7 @@ export interface LayoutProps {
 export interface MenuItem {
 	path: string
 	label: string
+	children?: MenuItem[]
 }
 
 export interface HeaderProps {
@@ -130,6 +131,7 @@ export interface BurgerProps {
 	isActive: boolean
 	className?: string
 	isBurgerVersion?: boolean
+	ariaControls?: string
 }
 
 // Images & Masonry

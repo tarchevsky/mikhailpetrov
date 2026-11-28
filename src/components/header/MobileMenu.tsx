@@ -1,0 +1,89 @@
+'use client'
+
+import {
+	EMAIL,
+	EMAIL_HREF,
+	PHONE,
+	PHONE_HREF,
+	TELEGRAM_URL
+} from '@/constants/contacts.constants'
+import { NAV_ITEMS } from '@/constants/nav.constants'
+import { createPortal } from 'react-dom'
+import { MobileNavItem } from './MobileNavItem'
+
+interface IMobileMenuProps {
+	isOpen: boolean
+	pathname: string
+	highlighting: boolean
+	onClose: () => void
+	isBurgerVersion?: boolean
+}
+
+export const MobileMenu = ({
+	isOpen,
+	pathname,
+	highlighting,
+	onClose,
+	isBurgerVersion = false
+}: IMobileMenuProps) => {
+	if (!isOpen || typeof document === 'undefined') return null
+
+	return createPortal(
+		<div
+			className={
+				isBurgerVersion
+					? 'fixed inset-0 z-40'
+					: 'fixed inset-0 z-40 md:hidden'
+			}
+			role='dialog'
+			aria-modal='true'
+			aria-label='Мобильное меню'
+			id='mobile-menu'
+		>
+			<button
+				type='button'
+				className='absolute inset-0 bg-[color:var(--color-base-content)]/45'
+				aria-label='Закрыть меню'
+				onClick={onClose}
+			/>
+			<div className='absolute inset-x-0 top-0 max-h-[100dvh] overflow-y-auto rounded-b-[28px] bg-base-100 px-4 pb-6 pt-[76px] sm:px-5'>
+				<nav aria-label='Мобильная навигация'>
+					<ul className='flex flex-col gap-2'>
+						{NAV_ITEMS.map(item => (
+							<MobileNavItem
+								key={item.path}
+								item={item}
+								pathname={pathname}
+								highlighting={highlighting}
+								onNavigate={onClose}
+							/>
+						))}
+					</ul>
+				</nav>
+				<div className='mt-6 flex flex-col gap-3'>
+					<a
+						href={TELEGRAM_URL}
+						target='_blank'
+						rel='noopener noreferrer'
+						className='btn btn-primary h-14 min-h-14 w-full rounded-full'
+					>
+						Написать в Telegram
+					</a>
+					<a
+						href={PHONE_HREF}
+						className='btn btn-outline h-14 min-h-14 w-full rounded-full border-[1.5px] border-base-content'
+					>
+						{PHONE}
+					</a>
+					<a
+						href={EMAIL_HREF}
+						className='pt-1 font-[family-name:var(--font-golos)] text-[15px] text-base-content'
+					>
+						{EMAIL}
+					</a>
+				</div>
+			</div>
+		</div>,
+		document.body
+	)
+}
