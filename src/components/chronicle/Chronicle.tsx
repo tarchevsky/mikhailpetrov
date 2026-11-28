@@ -31,7 +31,7 @@ export const Chronicle = () => {
 	const [activeFilter, setActiveFilter] = useState<TChronicleFilter>(
 		ChronicleFilterEnum.All
 	)
-	const [visibleCount, setVisibleCount] = useState(
+	const [visibleCount, setVisibleCount] = useState<number>(
 		CHRONICLE_SECTION.initialVisibleMobile
 	)
 
