@@ -9,6 +9,7 @@ import {
 } from '@/constants/contacts.constants'
 import { NAV_ITEMS } from '@/constants/nav.constants'
 import { createPortal } from 'react-dom'
+import { Logo } from '../logo/Logo'
 import { MobileNavItem } from './MobileNavItem'
 
 interface IMobileMenuProps {
@@ -32,8 +33,8 @@ export const MobileMenu = ({
 		<div
 			className={
 				isBurgerVersion
-					? 'fixed inset-0 z-40'
-					: 'fixed inset-0 z-40 md:hidden'
+					? 'fixed inset-0 z-50'
+					: 'fixed inset-0 z-50 md:hidden'
 			}
 			role='dialog'
 			aria-modal='true'
@@ -46,7 +47,31 @@ export const MobileMenu = ({
 				aria-label='Закрыть меню'
 				onClick={onClose}
 			/>
-			<div className='absolute inset-x-0 top-0 max-h-[100dvh] overflow-y-auto rounded-b-[28px] bg-base-100 px-4 pb-6 pt-[76px] sm:px-5'>
+			<div className='absolute inset-x-0 top-0 flex max-h-[100dvh] flex-col overflow-y-auto rounded-b-[28px] bg-base-100 px-4 pb-6 pt-4 sm:px-5'>
+				<div className='mb-8 flex min-h-11 items-center justify-between gap-4'>
+					<Logo logo='Михаил Петров' />
+					<button
+						type='button'
+						className='flex size-11 shrink-0 items-center justify-center rounded-full bg-base-200'
+						aria-label='Закрыть меню'
+						onClick={onClose}
+					>
+						<svg
+							width='16'
+							height='16'
+							viewBox='0 0 16 16'
+							fill='none'
+							aria-hidden='true'
+							role='presentation'
+						>
+							<path
+								d='M2 2L14 14M14 2L2 14'
+								stroke='currentColor'
+								strokeWidth='1.6'
+							/>
+						</svg>
+					</button>
+				</div>
 				<nav aria-label='Мобильная навигация'>
 					<ul className='flex flex-col gap-2'>
 						{NAV_ITEMS.map(item => (

@@ -23,8 +23,14 @@ const Header = ({
 
 	return (
 		<>
-			<FadeIn className={cn('cont relative', isOpen && 'z-50')}>
-				<header className='relative m-auto flex items-center justify-between gap-4 py-4 md:py-7'>
+			<FadeIn className='cont'>
+				<header
+					className={cn(
+						'relative m-auto flex items-center justify-between gap-4 py-4 md:py-7',
+						isOpen && 'invisible'
+					)}
+					aria-hidden={isOpen || undefined}
+				>
 					<Logo className='z-20' logo='Михаил Петров' />
 					<nav
 						className={cn('hidden flex-1 items-center justify-center gap-6', {

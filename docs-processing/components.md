@@ -24,9 +24,10 @@
 
 ## MobileMenu
 - Шторка Вариант Б (Mobile 375): portal в `body`, overlay + панель `rounded-b-[28px]`
-- Лого/бургер не дублируются — остаются в Header (`z-50` поверх), без сдвига
-- Закрытие: бургер→крестик, клик по затемнению, Escape, смена роута
-- Состав: `MobileNavItem` × NAV_ITEMS, Telegram / телефон / email
+- Ряд лого+крестик с теми же отступами, что шапка (`pt-4` / `px-4`); Header при открытии `invisible`
+- Scroll-lock через `position: fixed` + восстановление `scrollY`
+- Закрытие: крестик, затемнение, Escape, смена роута
+- Состав: Logo, close, `MobileNavItem`, Telegram / телефон / email
 - Используется: Header (только при `isOpen`)
 
 ## PageIntro
