@@ -1,11 +1,13 @@
 'use client'
 
 import Burger from '@/components/burger/Burger'
+import { FontSwitcher } from '@/components/fontSwitcher/FontSwitcher'
 import {
 	PHONE,
 	PHONE_HREF,
 	TELEGRAM_URL
 } from '@/constants/contacts.constants'
+import { FONT_SWITCHER } from '@/constants/font.constants'
 import { NAV_ITEMS } from '@/constants/nav.constants'
 import { useMobileMenu } from '@/hooks/useMobileMenu'
 import type { HeaderProps } from '@/types'
@@ -50,6 +52,7 @@ const Header = ({
 						</ul>
 					</nav>
 					<div className='z-20 hidden items-center gap-6 md:flex'>
+						{FONT_SWITCHER.enabled ? <FontSwitcher /> : null}
 						<a
 							href={PHONE_HREF}
 							className='whitespace-nowrap font-[family-name:var(--font-manrope)] text-[15px] font-semibold'

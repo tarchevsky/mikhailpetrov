@@ -13,8 +13,16 @@
 - secondary / активный пункт меню: `#1f1d1a`
 
 ## Шрифты
-- Display / UI (заголовки, меню, кнопки): Manrope
-- Body: Golos Text
+- Display / UI (заголовки, меню, кнопки): Manrope (`--font-manrope`)
+- Body: Golos Text (`--font-golos`)
+- Переключатель (`FontSwitcher`), 6 пар:
+  - `brand` — Manrope + Golos (дефолт)
+  - `classic` — Cormorant Garamond + Source Sans 3
+  - `modern` — Montserrat + Source Sans 3
+  - `soft` — Raleway + Golos
+  - `editorial` — Literata + Source Sans 3
+  - `book` — Lora + Source Sans 3
+- При смене `data-font` токены `--font-manrope` / `--font-golos` переназначаются (без правок компонентов)
 
 ## Скругления
 - Кнопки / pills: `100px` (`--radius-field`, `--radius-selector`)

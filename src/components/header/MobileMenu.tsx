@@ -1,5 +1,6 @@
 'use client'
 
+import { FontSwitcher } from '@/components/fontSwitcher/FontSwitcher'
 import {
 	EMAIL,
 	EMAIL_HREF,
@@ -7,6 +8,7 @@ import {
 	PHONE_HREF,
 	TELEGRAM_URL
 } from '@/constants/contacts.constants'
+import { FONT_SWITCHER } from '@/constants/font.constants'
 import { NAV_ITEMS } from '@/constants/nav.constants'
 import { createPortal } from 'react-dom'
 import { Logo } from '../logo/Logo'
@@ -86,6 +88,9 @@ export const MobileMenu = ({
 					</ul>
 				</nav>
 				<div className='mt-6 flex flex-col gap-3'>
+					{FONT_SWITCHER.enabled ? (
+						<FontSwitcher variant='button' />
+					) : null}
 					<a
 						href={TELEGRAM_URL}
 						target='_blank'

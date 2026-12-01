@@ -7,13 +7,21 @@
 
 ## Header
 - Навигация Вариант Б: Недвижимость (dropdown) / Встречи / Инвестирование
-- Desktop: daisyUI `details.dropdown` — `HeaderNavItem`; телефон + CTA Telegram
+- Desktop: daisyUI `details.dropdown` — `HeaderNavItem`; `FontSwitcher` + телефон + CTA Telegram
 - Mobile: `Burger` + `MobileMenu` (шторка сверху, затемнение, крестик)
 - Mobile nav: `MobileNavItem` — pills; у «Недвижимость» аккордеон подпунктов
-- Mobile CTA: Telegram → телефон (outline) → email
+- Mobile CTA: `FontSwitcher` (button) → Telegram → телефон (outline) → email
 - Данные: `nav.constants.ts`; контакты: `contacts.constants`
 - Состояние меню: хук `useMobileMenu`
 - ThemeToggle удалён
+
+## FontSwitcher
+- Именованный экспорт `FontSwitcher`
+- Dropdown выбора пары шрифтов (`icon` в хедере, `button` в мобильном меню)
+- Пары (6): `brand` Manrope+Golos (дефолт), `classic` Cormorant+Source Sans, `modern` Montserrat+Source Sans, `soft` Raleway+Golos, `editorial` Literata+Source Sans, `book` Lora+Source Sans
+- Сохранение в `localStorage` (`petrov-font`), атрибут `html[data-font]`
+- Конфиг: `font.constants.ts`; логика: `fontPair.util.ts`
+- Используется: Header, MobileMenu
 
 ## Burger
 - Неактивный (макет Mobile 375): круг 44×44 `bg-base-200`, SVG-линии по центру
@@ -27,7 +35,7 @@
 - Ряд лого+крестик с теми же отступами, что шапка (`pt-4` / `px-4`); Header при открытии `invisible`
 - Scroll-lock через `position: fixed` + восстановление `scrollY`
 - Закрытие: крестик, затемнение, Escape, смена роута
-- Состав: Logo, close, `MobileNavItem`, Telegram / телефон / email
+- Состав: Logo, close, `MobileNavItem`, `FontSwitcher`, Telegram / телефон / email
 - Используется: Header (только при `isOpen`)
 
 ## PageIntro

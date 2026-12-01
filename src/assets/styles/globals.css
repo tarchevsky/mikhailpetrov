@@ -132,8 +132,60 @@ html {
 	color-scheme: light;
 }
 
+/* Переключатель пар шрифтов: переопределяем токены, которые уже зашиты в UI */
+html[data-font='classic'] {
+	--font-manrope: var(--font-cormorant);
+	--font-golos: var(--font-source-sans);
+}
+
+html[data-font='modern'] {
+	--font-manrope: var(--font-montserrat);
+	--font-golos: var(--font-source-sans);
+}
+
+html[data-font='soft'] {
+	--font-manrope: var(--font-raleway);
+}
+
+html[data-font='editorial'] {
+	--font-manrope: var(--font-literata);
+	--font-golos: var(--font-source-sans);
+}
+
+html[data-font='book'] {
+	--font-manrope: var(--font-lora);
+	--font-golos: var(--font-source-sans);
+}
+
+html.font-switching body {
+	opacity: 0.88;
+	transition: opacity 0.2s ease;
+}
+
 body {
 	font-family: var(--font-golos), sans-serif;
 	background-color: var(--color-base-100);
 	color: var(--color-base-content);
+}
+
+body,
+body
+	:where(
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		p,
+		span,
+		a,
+		button,
+		label,
+		li,
+		input,
+		textarea,
+		.btn
+	) {
+	transition: font-family 0.35s ease;
 }
