@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import FadeIn from '../fadeIn/FadeIn'
+import { UpdateMarker } from '../updateMarker/UpdateMarker'
 import {
 	RESIDENTIAL_PAGE_HREF,
-	RESIDENTIAL_SERVICES
+	RESIDENTIAL_SERVICES,
+	RESIDENTIAL_TEASER
 } from './residential.data'
 
 export const Residential = () => {
@@ -23,18 +25,19 @@ export const Residential = () => {
 						Жилая недвижимость
 					</span>
 
-					<h2 className='m-0 font-[family-name:var(--font-manrope)] text-[26px] font-bold leading-[1.18] lg:max-w-[640px] lg:text-[44px] lg:leading-[1.15]'>
-						Квартиры и дома: купить, продать, сдать, вложиться
-					</h2>
+					<div className='flex items-start gap-2 lg:max-w-[640px]'>
+						<h2 className='m-0 font-[family-name:var(--font-manrope)] text-[26px] font-bold leading-[1.18] lg:text-[44px] lg:leading-[1.15]'>
+							<span className='lg:hidden'>{RESIDENTIAL_TEASER.titleMobile}</span>
+							<span className='hidden lg:inline'>{RESIDENTIAL_TEASER.title}</span>
+						</h2>
+						<UpdateMarker blockId='home-residential' className='mt-2' />
+					</div>
 
 					<p className='m-0 text-[15px] leading-[1.5] text-muted lg:hidden'>
-						Считаю, проверяю документы, торгуюсь за клиента и довожу сделку до
-						конца.
+						{RESIDENTIAL_TEASER.descriptionMobile}
 					</p>
 					<p className='m-0 hidden text-lg leading-[1.5] text-muted lg:block lg:max-w-[640px]'>
-						Работаю с жильём так же внимательно, как с торговыми центрами:
-						считаю, проверяю документы, торгуюсь за клиента и довожу сделку до
-						конца.
+						{RESIDENTIAL_TEASER.descriptionDesktop}
 					</p>
 
 					<ul className='m-0 flex list-none flex-col gap-3.5 p-0 lg:max-w-[652px] lg:flex-row lg:flex-wrap lg:gap-3'>

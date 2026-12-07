@@ -41,7 +41,25 @@
 ## PageIntro
 - Именованный экспорт `PageIntro`
 - Заголовок + лид + опциональные breadcrumbs
-- Используется: `/commercial`, `/residential`, `/meetings`, `/investing`
+- Используется: `/meetings`, `/investing`
+
+## SectionHero
+- Именованный экспорт `SectionHero`
+- Общий первый экран разделов: breadcrumbs, теги (mobile/desktop), title (+ опциональный titleMobile), описание, телефон + Telegram, фото, плашка (desktop)
+- Типы: `sectionHero.types.ts`
+- Используется через обёртки: `CommercialHero`, `ResidentialHero`
+
+## Commercial (страница `/commercial`)
+- `CommercialHero` — обёртка `SectionHero` + `COMMERCIAL_HERO`; фото `/public/commercial-hero.png`
+- `CommercialStats` — блок «Коротко» (4 факта)
+- `CommercialObjects` — «С какими объектами работаю»
+- `CommercialServices` — «Что мы делаем» (лид + 6 услуг)
+- `CommercialProcess` — «От участка до продажи актива» (6 этапов + note)
+- `CommercialProjects` — портфолио-карточки (плейсхолдеры фото; mobile: 3 + «Все проекты»)
+- `CommercialFaq` — аккордеон Q&A
+- Данные: `commercial.data.ts`, `commercialProjects.data.ts`, `commercial.types.ts`
+- С главной переиспользуются: `Trust`, `CaseStudy`, `Clients`, `Talk` (title «Обсудим ваш объект»)
+- Используется: `/commercial`
 
 ## Hero
 - Именованный экспорт `Hero`
@@ -60,13 +78,13 @@
 - Используется: `/` (page.tsx)
 
 ## Residential
-- Именованный экспорт `Residential`
-- Блок «04 Жилая недвижимость» (Вариант Б, desktop 1440 / mobile 375)
+- Именованный экспорт `Residential` — блок «04 Жилая недвижимость» на главной (Вариант Б)
 - Mobile: фото сверху → тег → заголовок → короткий текст → 4 услуги столбом → «Всё о жилой →»
 - Desktop: текст слева + фото справа в одной карточке `base-200`, услуги 2×2, «Всё о жилой недвижимости →»
-- Фото: плейсхолдер до появления ассета
 - Данные: `residential.data.ts`; ссылка `/residential`
 - Используется: `/` (page.tsx)
+- `ResidentialHero` — обёртка `SectionHero` + `RESIDENTIAL_HERO` на `/residential`
+- Фото hero: `/public/residential-hero.png`; плашка: «Сам вкладываю в квартиры»
 
 ## Trust
 - Именованный экспорт `Trust`
@@ -137,6 +155,7 @@
 - Блок «12 Контакты — Давайте поговорим» (Вариант Б, desktop 1440 / mobile 375)
 - Mobile: заголовок слева + subtitle → 3 кнопки столбом на всю ширину
 - Desktop: заголовок + subtitle по центру → телефон (secondary) / email (outline) / Telegram (primary) в ряд
+- Опциональные пропсы `title` / `subtitle` (дефолт главной; на `/commercial` — «Обсудим ваш объект»)
 - Контакты: `PHONE`, `EMAIL`, `TELEGRAM_URL` из `contacts.constants`
 - Используется: `/`, `/commercial`, `/residential`, `/meetings`, `/investing`
 - UPD: страницы `/contacts`, `/quiz` и компоненты форм удалены (статика `output: 'export'`, ADR-012)
@@ -146,6 +165,19 @@
 - Разделы из `nav.constants.ts` (`FOOTER_NAV_LINKS`)
 - Desktop: ряд (имя / nav / ©); Mobile: столбец, gap 10, меньшие кегли
 - Используется: layout (все страницы)
+
+## Updates / UpdateMarker
+- Страница `/updates` — журнал обновлений (`PageIntro` + `UpdatesList`)
+- Фильтры-бейджи как в Chronicle: Все / Текст / Дизайн / Видео / Фото (`UPDATE_FILTERS`)
+- Данные списка: `updates.data.ts` (дата, характер, страница, блок, `blockId`)
+- Характер: `UpdateKind` — text / design / video / photo
+- Материалы (текст/фото/видео): `updates.materials.ts` — dynamic import только при «Показать материал»
+- `UpdateMaterialDisclosure` — свернуть/показать; медиа не грузятся, пока блок закрыт
+- `robots: noindex` на странице + `disallow: /updates` в `app/robots.ts`
+- `UpdateMarker` — жёлтая точка `bg-warning` по `blockId`
+- Утилиты: `siteUpdate.util.ts`
+- `updateBlockId` в `SectionHero`, `PageIntro`, `Talk`
+- Используется: `/updates`; маркеры на обновлённых блоках
 
 ## ThemeToggle
 - Удалён

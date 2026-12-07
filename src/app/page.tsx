@@ -13,7 +13,8 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
 	title: 'Главная',
-	description: 'Дескрипшен главной страницы'
+	description:
+		'Михаил Петров — недвижимость, консультации и ритейл. Выбираю недвижимость, в которой есть будущее.'
 }
 
 export default function HomePage() {

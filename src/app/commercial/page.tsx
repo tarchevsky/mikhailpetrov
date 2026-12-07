@@ -1,26 +1,39 @@
-import { PageIntro } from '@/components/pageIntro/PageIntro'
+import { CaseStudy } from '@/components/caseStudy/CaseStudy'
+import { Clients } from '@/components/clients/Clients'
+import { CommercialFaq } from '@/components/commercial/CommercialFaq'
+import { CommercialHero } from '@/components/commercial/CommercialHero'
+import { CommercialObjects } from '@/components/commercial/CommercialObjects'
+import { CommercialProcess } from '@/components/commercial/CommercialProcess'
+import { CommercialProjects } from '@/components/commercial/CommercialProjects'
+import { CommercialServices } from '@/components/commercial/CommercialServices'
+import { CommercialStats } from '@/components/commercial/CommercialStats'
 import { Talk } from '@/components/talk/Talk'
+import { Trust } from '@/components/trust/Trust'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
 	title: 'Коммерческая недвижимость',
 	description:
-		'Торговые центры, стрит-ритейл, офисы и многофункциональные комплексы'
+		'От идеи и концепции до арендаторов, управления и продажи актива. Smart Estate Moscow · торговая и коммерческая недвижимость'
 }
 
 export default function CommercialPage() {
 	return (
 		<>
-			<PageIntro
-				breadcrumbs={[
-					{ label: 'Главная', href: '/' },
-					{ label: 'Недвижимость', href: '/' },
-					{ label: 'Коммерческая' }
-				]}
-				title='Коммерческая недвижимость, которая приносит доход'
-				description='Торговые центры, стрит-ритейл, офисы и многофункциональные комплексы. Придумываю концепцию, нахожу арендаторов, управляю объектом и помогаю продать — на любом этапе жизни объекта.'
+			<CommercialHero />
+			<CommercialStats />
+			<CommercialObjects />
+			<CommercialServices />
+			<CommercialProcess />
+			<Trust />
+			<CommercialProjects />
+			<CaseStudy />
+			<Clients />
+			<CommercialFaq />
+			<Talk
+				title='Обсудить мой объект'
+				updateBlockId='commercial-talk'
 			/>
-			<Talk />
 		</>
 	)
 }

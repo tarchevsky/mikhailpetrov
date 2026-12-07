@@ -6,18 +6,34 @@ import {
 	TELEGRAM_URL
 } from '@/constants/contacts.constants'
 import FadeIn from '../fadeIn/FadeIn'
+import { UpdateMarker } from '../updateMarker/UpdateMarker'
 
-export const Talk = () => {
+interface ITalkProps {
+	title?: string
+	subtitle?: string
+	updateBlockId?: string
+}
+
+export const Talk = ({
+	title = 'Давайте поговорим',
+	subtitle = 'Звоните или пишите напрямую — отвечаю сам.',
+	updateBlockId
+}: ITalkProps) => {
 	return (
 		<FadeIn
 			tag='section'
 			className='cont flex flex-col gap-3.5 py-14 lg:items-center lg:gap-7 lg:py-[100px]'
 		>
-			<h2 className='m-0 font-[family-name:var(--font-manrope)] text-[40px] font-extrabold leading-[44px] tracking-[-1px] lg:text-center lg:text-[72px] lg:leading-[76px] lg:tracking-[-2px]'>
-				Давайте поговорим
-			</h2>
+			<div className='flex items-start gap-2 lg:justify-center'>
+				<h2 className='m-0 font-[family-name:var(--font-manrope)] text-[40px] font-extrabold leading-[44px] tracking-[-1px] lg:text-center lg:text-[72px] lg:leading-[76px] lg:tracking-[-2px]'>
+					{title}
+				</h2>
+				{updateBlockId ? (
+					<UpdateMarker blockId={updateBlockId} className='mt-3' />
+				) : null}
+			</div>
 			<p className='m-0 text-base leading-[1.2] text-muted lg:text-center lg:text-xl'>
-				Звоните или пишите напрямую — отвечаю сам.
+				{subtitle}
 			</p>
 
 			<div className='flex w-full flex-col gap-3.5 lg:w-auto lg:flex-row lg:gap-3'>

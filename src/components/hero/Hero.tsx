@@ -5,9 +5,10 @@ import {
 } from '@/constants/contacts.constants'
 import Image from 'next/image'
 import FadeIn from '../fadeIn/FadeIn'
+import { UpdateMarker } from '../updateMarker/UpdateMarker'
 
-const TAGS = ['Коммерческая и жилая недвижимость', 'Москва'] as const
-const TAGS_MOBILE = ['Коммерческая и жилая', 'Москва'] as const
+const TAGS = ['Недвижимость, консультации, ритейл', 'Москва'] as const
+const TAGS_MOBILE = ['Недвижимость и консультации', 'Москва'] as const
 
 export const Hero = () => {
 	return (
@@ -26,19 +27,23 @@ export const Hero = () => {
 						))}
 					</ul>
 
-					<h1 className='m-0 font-[family-name:var(--font-manrope)] text-[34px] font-bold leading-10 tracking-[-1px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-2px]'>
-						Привет, я Михаил. Помогаю недвижимости приносить деньги
-					</h1>
+					<div className='flex items-start gap-2'>
+						<h1 className='m-0 font-[family-name:var(--font-manrope)] text-[34px] font-bold leading-10 tracking-[-1px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-2px]'>
+							Выбираю недвижимость, в которой есть будущее
+						</h1>
+						<UpdateMarker blockId='home-hero' className='mt-3' />
+					</div>
 
 					<p className='m-0 text-base leading-[25px] text-muted lg:hidden'>
-						ТЦ, офисы, квартиры: концепции, арендаторы, покупка и продажа. Если
-						объект простаивает — давайте разберёмся.
+						Владение, сохранение капитала, рост стоимости. Помогаю выбирать
+						недвижимость, в которой хочется жить, работать и инвестировать.
 					</p>
 					<p className='m-0 hidden text-xl leading-8 text-muted lg:block'>
-						Торговые центры, офисы, квартиры — придумываю концепции, нахожу
-						арендаторов и покупателей, управляю объектами и вкладываю сам. Если
-						объект простаивает или приносит меньше, чем мог бы, — давайте
-						разберёмся.
+						Три роли недвижимости: счастье владения (безопасность), сохранения
+						капитала и увеличения стоимости актива. Она должна сохранять
+						ценность, иметь потенциал и оставаться востребованной. Я помогаю
+						выбирать недвижимость, в которой хочется жить, работать,
+						инвестировать и быть уверенным в своём решении.
 					</p>
 
 					<div className='flex flex-col gap-2.5 lg:flex-row lg:gap-3'>
