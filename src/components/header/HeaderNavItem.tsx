@@ -1,6 +1,7 @@
 'use client'
 
 import type { MenuItem } from '@/types'
+import { normalizePath } from '@/utils/path.util'
 import cn from 'clsx'
 import Link from 'next/link'
 
@@ -13,9 +14,12 @@ interface IHeaderNavItemProps {
 	highlighting: boolean
 }
 
-const isPathActive = (item: MenuItem, pathname: string) => {
-	if (item.path === pathname) return true
-	return item.children?.some(child => child.path === pathname) ?? false
+const isPathActive = (item: MenuItem, currentPath: string) => {
+	if (normalizePath(item.path) === currentPath) return true
+	return (
+		item.children?.some(child => normalizePath(child.path) === currentPath) ??
+		false
+	)
 }
 
 export const HeaderNavItem = ({
@@ -23,7 +27,8 @@ export const HeaderNavItem = ({
 	pathname,
 	highlighting
 }: IHeaderNavItemProps) => {
-	const active = highlighting && isPathActive(item, pathname)
+	const currentPath = normalizePath(pathname)
+	const active = highlighting && isPathActive(item, currentPath)
 	const itemClass = cn(linkClass, {
 		'bg-secondary text-secondary-content': active,
 		'bg-transparent text-base-content': !active
@@ -44,7 +49,9 @@ export const HeaderNavItem = ({
 									className={cn(
 										'font-[family-name:var(--font-manrope)] text-[15px] font-semibold',
 										{
-											'bg-base-200': highlighting && child.path === pathname
+											'bg-base-200':
+												highlighting &&
+												normalizePath(child.path) === currentPath
 										}
 									)}
 								>

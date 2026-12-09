@@ -1,6 +1,7 @@
 'use client'
 
 import type { MenuItem } from '@/types'
+import { normalizePath } from '@/utils/path.util'
 import cn from 'clsx'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -12,9 +13,12 @@ interface IMobileNavItemProps {
 	onNavigate: () => void
 }
 
-const isPathActive = (item: MenuItem, pathname: string) => {
-	if (item.path === pathname) return true
-	return item.children?.some(child => child.path === pathname) ?? false
+const isPathActive = (item: MenuItem, currentPath: string) => {
+	if (normalizePath(item.path) === currentPath) return true
+	return (
+		item.children?.some(child => normalizePath(child.path) === currentPath) ??
+		false
+	)
 }
 
 const pillClass = (active: boolean) =>
@@ -32,7 +36,8 @@ export const MobileNavItem = ({
 	highlighting,
 	onNavigate
 }: IMobileNavItemProps) => {
-	const active = highlighting && isPathActive(item, pathname)
+	const currentPath = normalizePath(pathname)
+	const active = highlighting && isPathActive(item, currentPath)
 	const hasChildren = Boolean(item.children?.length)
 	const [expanded, setExpanded] = useState(active)
 
@@ -62,7 +67,8 @@ export const MobileNavItem = ({
 										'font-[family-name:var(--font-manrope)] text-base font-semibold text-muted',
 										{
 											'text-base-content':
-												highlighting && child.path === pathname
+												highlighting &&
+												normalizePath(child.path) === currentPath
 										}
 									)}
 								>
