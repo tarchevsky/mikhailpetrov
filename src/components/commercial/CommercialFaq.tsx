@@ -6,7 +6,9 @@ import { COMMERCIAL_FAQ } from './commercialProjects.data'
 
 export const CommercialFaq = () => {
 	const baseId = useId()
-	const [openId, setOpenId] = useState(COMMERCIAL_FAQ[0]?.id ?? null)
+	const [openId, setOpenId] = useState<string | null>(
+		COMMERCIAL_FAQ[0]?.id ?? null
+	)
 
 	return (
 		<FadeIn tag='section' className='cont py-10 lg:py-16'>
